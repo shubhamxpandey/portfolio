@@ -24,7 +24,9 @@ const geistMono = Geist_Mono({
 });
 
 const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS;
-const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const googleVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+  "P5dODWDvjKzjg3xnUu8Y_92djxWfdlJSBR2pyK-age4";
 
 export const metadata: Metadata = {
   metadataBase: new URL(portfolioData.siteUrl),
