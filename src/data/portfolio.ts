@@ -67,7 +67,9 @@ export const portfolioData: PortfolioData = {
   location: "Noida, Uttar Pradesh, India",
   email: "shubhamxpandey2003@gmail.com",
   phone: "+91 7011250059",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://shubhampandey.dev",
+  siteUrl: (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://shubhamxpandey.vercel.app"
+  ).replace(/\/+$/, ""),
   about:
     "Full Stack and Backend Developer with 3+ years of experience architecting scalable web applications, REST/gRPC APIs, and distributed microservices using Node.js, Fastify, Express.js, React.js, Next.js, and Laravel. Experienced in HLD/LLD system design, PostgreSQL/MySQL/Redis optimization, RBAC & payload security, and delivering government-scale portals serving 10M+ users with 99.9% uptime.",
   stats: [

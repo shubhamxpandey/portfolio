@@ -1,23 +1,39 @@
-"use client";
-
 import { portfolioData } from "@/data/portfolio";
 
 export function StructuredData() {
+  const siteUrl = portfolioData.siteUrl;
+  const imageUrl = `${siteUrl}${portfolioData.profileImage}`;
+
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${siteUrl}/#person`,
     name: portfolioData.name,
+    alternateName: "shubhamxpandey",
     jobTitle: portfolioData.role,
     description: portfolioData.about,
-    url: portfolioData.siteUrl,
-    image: `${portfolioData.siteUrl}${portfolioData.profileImage}`,
+    url: siteUrl,
+    image: imageUrl,
     email: portfolioData.email,
+    telephone: portfolioData.phone,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Noida",
+      addressRegion: "Uttar Pradesh",
+      addressCountry: "IN",
+    },
     sameAs: portfolioData.social
       .filter((s) => s.platform !== "Email")
       .map((s) => s.url),
     worksFor: {
       "@type": "Organization",
-      name: portfolioData.experience[0]?.company || "ECHT TECH Consultancy Pvt. Ltd.",
+      name:
+        portfolioData.experience[0]?.company ||
+        "ECHT TECH Consultancy Pvt. Ltd.",
+    },
+    alumniOf: {
+      "@type": "EducationalOrganization",
+      name: "Indira Gandhi National Open University",
     },
     knowsAbout: [
       "Node.js",
@@ -34,18 +50,19 @@ export function StructuredData() {
       "gRPC",
       "Microservices",
       "System Design",
+      "RBAC",
     ],
   };
 
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
     name: `${portfolioData.name} Portfolio`,
     description: portfolioData.about,
-    url: portfolioData.siteUrl,
+    url: siteUrl,
     author: {
-      "@type": "Person",
-      name: portfolioData.name,
+      "@id": `${siteUrl}/#person`,
     },
     inLanguage: "en-US",
   };
@@ -53,13 +70,24 @@ export function StructuredData() {
   const profilePageSchema = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
+    "@id": `${siteUrl}/#profilepage`,
+    url: siteUrl,
+    name: `${portfolioData.name} - ${portfolioData.role}`,
     dateCreated: "2026-12-14",
     dateModified: new Date().toISOString().split("T")[0],
     mainEntity: {
-      "@type": "Person",
-      name: portfolioData.name,
-      description: portfolioData.about,
+      "@id": `${siteUrl}/#person`,
     },
+    hasPart: portfolioData.projects.map((project) => ({
+      "@type": "SoftwareApplication",
+      name: project.title,
+      applicationCategory: "WebApplication",
+      description: project.description,
+      author: {
+        "@id": `${siteUrl}/#person`,
+      },
+      keywords: project.techStack.join(", "),
+    })),
   };
 
   return (
