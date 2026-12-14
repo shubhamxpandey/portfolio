@@ -10,6 +10,7 @@ import { StructuredData } from "@/components/seo/StructuredData";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#020617",
 };
 
 const geistSans = Geist({
@@ -22,8 +23,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS;
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
   metadataBase: new URL(portfolioData.siteUrl),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     template: `%s | ${portfolioData.name}`,
     default: `${portfolioData.name} - ${portfolioData.role}`,
@@ -31,6 +38,9 @@ export const metadata: Metadata = {
   description: portfolioData.about,
   keywords: [
     "Shubham Pandey",
+    "shubhamxpandey",
+    "Shubham Pandey Portfolio",
+    "Shubham Pandey Developer",
     "Full Stack Developer",
     "Backend Developer",
     "Node.js Developer",
@@ -53,6 +63,7 @@ export const metadata: Metadata = {
   authors: [{ name: portfolioData.name, url: portfolioData.siteUrl }],
   creator: portfolioData.name,
   publisher: portfolioData.name,
+  category: "technology",
   formatDetection: {
     email: false,
     address: false,
@@ -65,20 +76,11 @@ export const metadata: Metadata = {
     title: `${portfolioData.name} - ${portfolioData.role}`,
     description: portfolioData.about,
     siteName: `${portfolioData.name} Portfolio`,
-    images: [
-      {
-        url: `${portfolioData.siteUrl}${portfolioData.profileImage}`,
-        width: 1200,
-        height: 630,
-        alt: `${portfolioData.name} - ${portfolioData.role}`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${portfolioData.name} - ${portfolioData.role}`,
     description: portfolioData.about,
-    images: [`${portfolioData.siteUrl}${portfolioData.profileImage}`],
   },
   robots: {
     index: true,
@@ -91,6 +93,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  ...(googleVerification
+    ? { verification: { google: googleVerification } }
+    : {}),
   icons: {
     icon: [
       {
@@ -120,7 +125,7 @@ export default function RootLayout({
         <Navbar />
         <main className="min-h-screen pt-20">{children}</main>
         <Footer />
-        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS || ""} />
+        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>
     </html>
   );
